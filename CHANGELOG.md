@@ -6,6 +6,10 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## [Unreleased]
 
+## [1.0.5] - 2026-12-17
+
+- Fix the demo image link in the README
+
 ## [1.0.4] - 2026-12-17
 
 - Swap Elements now moves multiplicities together with their elements
