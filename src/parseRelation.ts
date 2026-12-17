@@ -81,12 +81,12 @@ export function parseRelation(line: string): Relation | undefined {
     return relation;
 }
 
-export function arrowOf(r: Relation): string {
+function arrowOf(r: Relation): string {
     return r.leftHead + r.leftLine + r.modifier + r.rightLine + r.rightHead;
 }
 
-/** Rebuilds the line with the two elements, and their multiplicities, exchanged. */
-export function formatSwapped(r: Relation, arrow: string, label: string): string {
-    const parts = [r.rightElm, r.rightMul, arrow, r.leftMul, r.leftElm];
-    return r.indent + parts.filter(part => part !== '').join(' ') + label;
+/** Rebuilds the line, with single spaces around the arrow. */
+export function formatRelation(r: Relation): string {
+    const parts = [r.leftElm, r.leftMul, arrowOf(r), r.rightMul, r.rightElm];
+    return r.indent + parts.filter(part => part !== '').join(' ') + r.label;
 }

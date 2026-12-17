@@ -1,62 +1,62 @@
 import * as assert from 'assert';
 import { reverseRelation } from '../reverseRelation';
-import { swapElements } from '../swapElements';
+import { reverseArrow } from '../reverseArrow';
 
-// [input, reversed, swapped]
+// [input, reversed, arrow reversed]
 const relations: [string, string, string][] = [
     // README examples
     [
         '"Class A" "*" *-[#blue,thickness=2]-> "1..5" "Class B" : > label',
         '"Class B" "1..5" <-[#blue,thickness=2]-* "*" "Class A" : < label',
-        '"Class B" "1..5" *-[#blue,thickness=2]-> "*" "Class A" : > label',
+        '"Class A" "*" <-[#blue,thickness=2]-* "1..5" "Class B" : < label',
     ],
     [
         '"Class A" "1" -up-> "1..5" "Class B" : > label',
         '"Class B" "1..5" <-up- "1" "Class A" : < label',
-        '"Class B" "1..5" -up-> "1" "Class A" : > label',
+        '"Class A" "1" <-up- "1..5" "Class B" : < label',
     ],
     // one multiplicity only
-    ['A "1" --> B', 'B <-- "1" A', 'B --> "1" A'],
-    ['A --> "n" B', 'B "n" <-- A', 'B "n" --> A'],
+    ['A "1" --> B', 'B <-- "1" A', 'A "1" <-- B'],
+    ['A --> "n" B', 'B "n" <-- A', 'A <-- "n" B'],
     // heads
-    ['A <|-- B', 'B --|> A', 'B <|-- A'],
-    ['A ||--o{ B : has', 'B }o--|| A : has', 'B ||--o{ A : has'],
-    ['A }|..|| B', 'B ||..|{ A', 'B }|..|| A'],
-    ['A o-- B', 'B --o A', 'B o-- A'],
-    ['A ->x B', 'B x<- A', 'B ->x A'],
-    ['A ->> B', 'B <<- A', 'B ->> A'],
-    ['A ==> B', 'B <== A', 'B ==> A'],
-    ['A - B', 'B - A', 'B - A'],
+    ['A <|-- B', 'B --|> A', 'A --|> B'],
+    ['A ||--o{ B : has', 'B }o--|| A : has', 'A }o--|| B : has'],
+    ['A }|..|| B', 'B ||..|{ A', 'A ||..|{ B'],
+    ['A o-- B', 'B --o A', 'A --o B'],
+    ['A ->x B', 'B x<- A', 'A x<- B'],
+    ['A ->> B', 'B <<- A', 'A <<- B'],
+    ['A ==> B', 'B <== A', 'A <== B'],
+    ['A - B', 'B - A', 'A - B'],
     // directions and styles
-    ['A .up.> B', 'B <.up. A', 'B .up.> A'],
-    ['A *.left.> B', 'B <.left.* A', 'B *.left.> A'],
-    ['A .[#red]right.|> B', 'B <|.[#red]right. A', 'B .[#red]right.|> A'],
-    ['A --up-> B', 'B <-up-- A', 'B --up-> A'],
-    ['A -[#red]> B', 'B <[#red]- A', 'B -[#red]> A'],
-    ['  ClassA <-right-* ClassB: < creates', '  ClassB *-right-> ClassA: > creates', '  ClassB <-right-* ClassA: < creates'],
+    ['A .up.> B', 'B <.up. A', 'A <.up. B'],
+    ['A *.left.> B', 'B <.left.* A', 'A <.left.* B'],
+    ['A .[#red]right.|> B', 'B <|.[#red]right. A', 'A <|.[#red]right. B'],
+    ['A --up-> B', 'B <-up-- A', 'A <-up-- B'],
+    ['A -[#red]> B', 'B <[#red]- A', 'A <[#red]- B'],
+    ['  ClassA <-right-* ClassB: < creates', '  ClassB *-right-> ClassA: > creates', '  ClassA *-right-> ClassB: > creates'],
     // no whitespace around the arrow
-    ['A-->B', 'B <-- A', 'B --> A'],
-    ['A->B: hi', 'B <- A: hi', 'B -> A: hi'],
-    ['A..>B', 'B <.. A', 'B ..> A'],
-    ['A.up.>B', 'B <.up. A', 'B .up.> A'],
-    ['Foo-->order', 'order <-- Foo', 'order --> Foo'],
-    ['Foo*--Bar', 'Bar --* Foo', 'Bar *-- Foo'],
-    ['"Class A"-->"Class B"', '"Class B" <-- "Class A"', '"Class B" --> "Class A"'],
+    ['A-->B', 'B <-- A', 'A <-- B'],
+    ['A->B: hi', 'B <- A: hi', 'A <- B: hi'],
+    ['A..>B', 'B <.. A', 'A <.. B'],
+    ['A.up.>B', 'B <.up. A', 'A <.up. B'],
+    ['Foo-->order', 'order <-- Foo', 'Foo <-- order'],
+    ['Foo*--Bar', 'Bar --* Foo', 'Foo --* Bar'],
+    ['"Class A"-->"Class B"', '"Class B" <-- "Class A"', '"Class A" <-- "Class B"'],
     // other kinds of element
-    ['pkg.A --> pkg.B', 'pkg.B <-- pkg.A', 'pkg.B --> pkg.A'],
-    ['A::x --> B::y : z', 'B::y <-- A::x : z', 'B::y --> A::x : z'],
-    ['[First Part] --> (Use case)', '(Use case) <-- [First Part]', '(Use case) --> [First Part]'],
-    ['顧客 --> 注文 : 行う', '注文 <-- 顧客 : 行う', '注文 --> 顧客 : 行う'],
+    ['pkg.A --> pkg.B', 'pkg.B <-- pkg.A', 'pkg.A <-- pkg.B'],
+    ['A::x --> B::y : z', 'B::y <-- A::x : z', 'A::x <-- B::y : z'],
+    ['[First Part] --> (Use case)', '(Use case) <-- [First Part]', '[First Part] <-- (Use case)'],
+    ['顧客 --> 注文 : 行う', '注文 <-- 顧客 : 行う', '顧客 <-- 注文 : 行う'],
     // labels: only a direction marker at either end is flipped
-    ['A --> B : > uses', 'B <-- A : < uses', 'B --> A : > uses'],
-    ['A --> B : uses >', 'B <-- A : uses <', 'B --> A : uses >'],
-    ['A --> B: uses < ', 'B <-- A: uses > ', 'B --> A: uses < '],
-    ['A --> B : List<String>', 'B <-- A : List<String>', 'B --> A : List<String>'],
-    ['A --> B : > List<String>', 'B <-- A : < List<String>', 'B --> A : > List<String>'],
-    ['A --> B : List<String> >', 'B <-- A : List<String> <', 'B --> A : List<String> >'],
-    ['A --> B : a < b', 'B <-- A : a < b', 'B --> A : a < b'],
-    ['A --> B <<use>> : x', 'B <-- A <<use>> : x', 'B --> A <<use>> : x'],
-    ['A --> B #line:red : > x', 'B <-- A #line:red : < x', 'B --> A #line:red : > x'],
+    ['A --> B : > uses', 'B <-- A : < uses', 'A <-- B : < uses'],
+    ['A --> B : uses >', 'B <-- A : uses <', 'A <-- B : uses <'],
+    ['A --> B: uses < ', 'B <-- A: uses > ', 'A <-- B: uses > '],
+    ['A --> B : List<String>', 'B <-- A : List<String>', 'A <-- B : List<String>'],
+    ['A --> B : > List<String>', 'B <-- A : < List<String>', 'A <-- B : < List<String>'],
+    ['A --> B : List<String> >', 'B <-- A : List<String> <', 'A <-- B : List<String> <'],
+    ['A --> B : a < b', 'B <-- A : a < b', 'A <-- B : a < b'],
+    ['A --> B <<use>> : x', 'B <-- A <<use>> : x', 'A <-- B <<use>> : x'],
+    ['A --> B #line:red : > x', 'B <-- A #line:red : < x', 'A <-- B #line:red : < x'],
 ];
 
 const nonRelations = [
@@ -86,22 +86,25 @@ const nonRelations = [
 ];
 
 suite('Relationship transforms', () => {
-    for (const [input, reversed, swapped] of relations) {
+    for (const [input, reversed, arrowReversed] of relations) {
         test(`reverse: ${input}`, () => {
             assert.strictEqual(reverseRelation(input), reversed);
         });
         test(`reverse is an involution: ${reversed}`, () => {
             assert.strictEqual(reverseRelation(reverseRelation(reversed)), reversed);
         });
-        test(`swap: ${input}`, () => {
-            assert.strictEqual(swapElements(input), swapped);
+        test(`reverse arrow: ${input}`, () => {
+            assert.strictEqual(reverseArrow(input), arrowReversed);
+        });
+        test(`reverse arrow is an involution: ${arrowReversed}`, () => {
+            assert.strictEqual(reverseArrow(reverseArrow(arrowReversed)), arrowReversed);
         });
     }
 
     for (const line of nonRelations) {
         test(`left unchanged: ${JSON.stringify(line)}`, () => {
             assert.strictEqual(reverseRelation(line), line);
-            assert.strictEqual(swapElements(line), line);
+            assert.strictEqual(reverseArrow(line), line);
         });
     }
 });

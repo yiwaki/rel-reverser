@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 VS Code extension that reverses PlantUML relationship lines (class diagrams, ERDs, etc.) in the editor. It has two commands:
 
 - `plantuml-helper.reverseRelation` (Ctrl+Shift+/): swaps the two elements and mirrors the arrow, so the meaning is preserved.
-- `plantuml-helper.swapElements` (Ctrl+Shift+Alt+/): swaps the elements together with their multiplicities, but leaves the arrow and label untouched.
+- `plantuml-helper.swapElements` (Ctrl+Shift+Alt+/): reverses only the arrow and the label's direction marker, keeping elements and multiplicities in place. The ID predates this behaviour and is kept so that users' custom keybindings still work; the code is in `reverseArrow.ts`.
 
 ## Commands
 
@@ -19,15 +19,15 @@ npm test             # pretest compiles and lints, then vscode-test launches a V
 npx vscode-test --grep "Sample test"   # single test by name; run `npm run compile` first
 ```
 
-Tests run from compiled output (`out/test/**/*.test.js`), not from the TypeScript sources. `src/test/transforms.test.ts` is table-driven: add a row to `relations` (input, reversed, swapped) or a line to `nonRelations`.
+Tests run from compiled output (`out/test/**/*.test.js`), not from the TypeScript sources. `src/test/transforms.test.ts` is table-driven: add a row to `relations` (input, reversed, arrow reversed) or a line to `nonRelations`.
 
 `vsce` is not a devDependency. `.vsix` packages and `out/` are gitignored.
 
 ## Architecture
 
 - `src/extension.ts` registers the commands. `processLines` applies a `(line: string) => string` transform to every line touched by each selection, in one edit, replacing only lines that changed.
-- `src/parseRelation.ts` holds the only regex. It splits a line into elements, multiplicities, arrow parts and label, returns `undefined` for anything that isn't a relationship, and rebuilds the line (`formatSwapped`). Syntax support belongs here.
-- `src/reverseRelation.ts` and `src/swapElements.ts` are thin transforms on top of it. They return the input unchanged when parsing fails.
+- `src/parseRelation.ts` holds the only regex. It splits a line into elements, multiplicities, arrow parts and label, returns `undefined` for anything that isn't a relationship, and rebuilds the line (`formatRelation`). Syntax support belongs here.
+- `src/reverseArrow.ts` and `src/reverseRelation.ts` are thin transforms on top of it; the latter reuses `mirrorArrow` from the former and also exchanges the elements. They return the input unchanged when parsing fails.
 
 The last three are pure string code with no `vscode` dependency, so they can be run directly in Node.
 
@@ -38,4 +38,4 @@ The keybindings require `editorLangId == plantuml`. This extension does not cont
 ## Known behaviours
 
 - Whitespace around the arrow is normalised to single spaces (`A-->B` becomes `B <-- A`).
-- `reverseRelation` flips `<`/`>` in a label only when it is a direction marker: at the start or end and set off by whitespace (`: > uses`, `: uses >`). `: List<String>` and `: >uses` are left alone.
+- Both commands flip `<`/`>` in a label only when it is a direction marker: at the start or end and set off by whitespace (`: > uses`, `: uses >`). `: List<String>` and `: >uses` are left alone.

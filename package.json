@@ -22,7 +22,7 @@
       },
       {
         "command": "plantuml-helper.swapElements",
-        "title": "PlantUML: Swap Elements (Keep Relationship)"
+        "title": "PlantUML: Reverse Arrow (Keep Elements)"
       }
     ],
     "keybindings": [

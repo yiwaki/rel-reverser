@@ -14,11 +14,11 @@ Reverse the relationship between the classes as follows.
 
 Just place the cursor on the line you want to change and press Ctrl+Shift+/.
 
-Pressing Ctrl+Shift+Alt+/ swaps the only classes or entities while keeping the relationship or arrow intact.
+Pressing Ctrl+Shift+Alt+/ reverses only the relationship or arrow while keeping the classes or entities, and their multiplicities, in place.
 
 "Class A" "1" -up-> "1..5" "Class B" : > label\
 ⇔\
-"Class B" "1..5" -up-> "1" "Class A" : > label
+"Class A" "1" <-up- "1..5" "Class B" : < label
 
 It supports not only class diagrams but also other types of diagrams, such as ERDs (Entity-Relationship Diagrams).
 It also supports all types of relationships and arrows supported by PlantUML.
