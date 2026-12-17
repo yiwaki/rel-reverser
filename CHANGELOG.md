@@ -6,4 +6,9 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## [Unreleased]
 
+- Swap Elements now moves multiplicities together with their elements
+- Fix reversed direction text in dotted arrows such as `.up.>`
+- Leave lines that are not relationships unchanged
+- Reverse only direction markers in labels, not symbols inside text such as `List<String>`
+- Support arrows without surrounding whitespace such as `A-->B`
 - Initial release

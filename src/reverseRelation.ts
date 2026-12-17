@@ -1,38 +1,39 @@
+import { formatSwapped, parseRelation } from './parseRelation';
+
+const MIRRORED: { [key: string]: string } = {
+    '{': '}', '}': '{',
+    '<': '>', '>': '<'
+};
+
+// 記号の反転 (-->, <|--, }|-- など)
+function mirror(symbols: string): string {
+    return [...symbols].reverse().map(char => MIRRORED[char] ?? char).join('');
+}
+
+// ラベルの先頭か末尾にある方向記号 (": > label", ": label >") だけを反転する
+// List<String> のようなラベル本文中の記号は対象外
+function reverseLabel(label: string): string {
+    const match = label.match(/^(|.*?\s):(.*)$/u);
+    if (!match) {
+        return label;
+    }
+
+    const [, prefix, text] = match;
+    const leading = /^(\s*)([<>])(?=\s|$)/;
+    const trailing = /(\s)([<>])(?=\s*$)/;
+    const marker = leading.test(text) ? leading : trailing;
+    return `${prefix}:${text.replace(marker, (_, space, symbol) => space + mirror(symbol))}`;
+}
+
 export function reverseRelation(line: string): string {
-    const regex = /^(\s*)([^\s"<>|{}-]+|"[^"]+")\s+("[^"]*")?\s*([|{}o#\+\^\*\-\.<>,=~\\/x+?\[\]\w]+)\s*("[^"]*")?\s*([^\s":<>|{}-]+|"[^"]+")(.*)$/u;
+    const relation = parseRelation(line);
+    if (!relation) {
+        return line;
+    }
 
-    const match = line.match(regex);
-	if (!match) {
-		return line;
-	}
+    // 方向やスタイル (up, [#blue] など) の文字列はそのまま残す
+    const { leftHead, leftLine, modifier, rightLine, rightHead, label } = relation;
+    const arrow = mirror(rightHead) + mirror(rightLine) + modifier + mirror(leftLine) + mirror(leftHead);
 
-    const [_, indent, leftElm, leftMul, arrow, rightMul, rightElm, label] = match;
-
-    // --- 矢印の反転処理 ---
-    let newArrow = arrow;
-
-    // 記号の反転 (-->, <|--, }|-- など)
-    const symbolMap: { [key: string]: string } = {
-        '{': '}', '}': '{',
-        '<': '>', '>': '<'
-    };
-
-    // 矢印を文字列として反転させつつ、ペア記号を置換
-    newArrow = newArrow.split('').reverse().map(char => symbolMap[char] || char).join('');
-
-    // reverseによって中の文字もリバースするのを修正
-    newArrow = newArrow.replace(/(\-.*?\-)/g, (m, p1) => `${p1.split('').reverse().join('')}`);
-
-    // --- ラベルの反転 ---
-    let newLabel = label;
-	if (label.includes('>')) {
-		newLabel = label.replace('>', '<');
-	} else if (label.includes('<')) {
-		newLabel = label.replace('<', '>');
-	}
-
-    const lm = leftMul ? ` ${leftMul}` : "";
-    const rm = rightMul ? ` ${rightMul}` : "";
-
-    return `${indent}${rightElm}${rm} ${newArrow}${lm} ${leftElm}${newLabel}`;
+    return formatSwapped(relation, arrow, reverseLabel(label));
 }
