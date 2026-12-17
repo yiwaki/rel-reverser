@@ -6,6 +6,8 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-17
+
 - Change Ctrl+Shift+Alt+/ to reverse only the arrow, keeping elements and multiplicities in place (it previously swapped the elements)
 
 ## [1.0.5] - 2026-12-17

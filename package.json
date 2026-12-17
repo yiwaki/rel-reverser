@@ -2,7 +2,7 @@
   "name": "rel-reverser",
   "displayName": "PlantUML Relationship Reverser",
   "description": "Relationship reverser for PlantUML",
-  "version": "1.0.5",
+  "version": "1.1.0",
   "publisher": "eins-llc",
   "license": "MIT",
   "repository": { "type": "git", "url": "https://github.com/yiwaki/rel-reverser" },
