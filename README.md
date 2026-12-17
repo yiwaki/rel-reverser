@@ -25,7 +25,23 @@ It also supports all types of relationships and arrows supported by PlantUML.
 
 ## Release Notes
 
-Users appreciate release notes as you update your extension.
+### 1.1.0
+
+**Behavior change:** Ctrl+Shift+Alt+/ now reverses only the relationship or arrow and keeps the classes or entities, and their multiplicities, in place. It previously swapped the classes or entities.
+
+The command is now listed as "PlantUML: Reverse Arrow (Keep Elements)". Custom keybindings keep working.
+
+### 1.0.5
+
+- Fixed the demo image in this README.
+
+### 1.0.4
+
+- Arrows without surrounding whitespace, such as `A-->B`, are now supported.
+- Dotted arrows with a direction, such as `.up.>`, are now reversed correctly.
+- Lines that are not relationships, such as `class Foo {`, are left unchanged.
+- In labels, only direction markers (`: > label`, `: label >`) are reversed, not symbols inside text such as `List<String>`.
+- Multiplicities now move together with their classes or entities when swapping.
 
 ### 1.0.0
 
