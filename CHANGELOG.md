@@ -6,6 +6,10 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-17
+
+- Add release notes to the README
+
 ## [1.1.0] - 2026-12-17
 
 - Change Ctrl+Shift+Alt+/ to reverse only the arrow, keeping elements and multiplicities in place (it previously swapped the elements)

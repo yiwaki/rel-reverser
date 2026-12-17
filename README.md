@@ -25,6 +25,10 @@ It also supports all types of relationships and arrows supported by PlantUML.
 
 ## Release Notes
 
+### 1.1.1
+
+- Added release notes to this README.
+
 ### 1.1.0
 
 **Behavior change:** Ctrl+Shift+Alt+/ now reverses only the relationship or arrow and keeps the classes or entities, and their multiplicities, in place. It previously swapped the classes or entities.
