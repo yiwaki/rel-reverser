@@ -11,7 +11,7 @@ VS Code extension that reverses PlantUML relationship lines (class diagrams, ERD
 
 ## Commands
 
-```
+```sh
 npm run compile      # tsc, src/ -> out/
 npm run watch        # also the default build task used by F5 "Run Extension"
 npm run lint         # eslint src

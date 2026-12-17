@@ -4,7 +4,7 @@ PlantUML Relationship Reverser is a tool for reversing relationships in several 
 
 ## Features
 
-<img src="https://github.com/yiwaki/rel-reverser/blob/main/images/demo.gif">
+![Reversing a PlantUML relationship in the editor](https://github.com/yiwaki/rel-reverser/blob/main/images/demo.gif)
 
 Reverse the relationship between the classes as follows.
 

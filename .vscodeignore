@@ -11,3 +11,4 @@ vsc-extension-quickstart.md
 **/.vscode-test.*
 CLAUDE.md
 out/test/**
+.markdownlint.json
