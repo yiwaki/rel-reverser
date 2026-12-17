@@ -1,16 +1,11 @@
-export function swapElements(line: string): string {
-    // 矢印もラベルも一切加工せず、クラス/エンティティだけをスワップ
-    const regex = /^(\s*)([^\s"<>|{}-]+|"[^"]+")\s+("[^"]*")?\s*([|{}o#\+\^\*\-\.<>,=~\\/x+?\[\]\w]+)\s*("[^"]*")?\s*([^\s":<>|{}-]+|"[^"]+")(.*)$/u;
+import { arrowOf, formatSwapped, parseRelation } from './parseRelation';
 
-    const match = line.match(regex);
-    if (!match) {
+export function swapElements(line: string): string {
+    const relation = parseRelation(line);
+    if (!relation) {
         return line;
     }
 
-    const [_, indent, leftElm, leftMul, arrow, rightMul, rightElm, label] = match;
-
-    const lm = leftMul ? ` ${leftMul}` : "";
-    const rm = rightMul ? ` ${rightMul}` : "";
-
-    return `${indent}${rightElm}${lm} ${arrow}${rm} ${leftElm}${label}`;
+    // 矢印もラベルも一切加工せず、クラス/エンティティを多重度ごとスワップ
+    return formatSwapped(relation, arrowOf(relation), relation.label);
 }
